@@ -1,0 +1,76 @@
+﻿@model List<ACXIOM_ERP_SHAKSHI.Models.RoleReport>
+@using Newtonsoft.Json
+
+@{
+    ViewBag.Title = "Reports Dashboard";
+}
+
+// Calculate totals
+var totalUsers = Model.Sum(m => m.Count);
+var totalEmployees = Model.FirstOrDefault(m => m.Role == "Employee")?.Count ?? 0;
+var totalCustomers = Model.FirstOrDefault(m => m.Role == "Customer")?.Count ?? 0;
+}
+
+<h2 style="text-align:center; margin-bottom:30px;">User Reports Dashboard</h2>
+
+<!-- Summary Cards -->
+<div style="display:flex; justify-content:center; gap:30px; margin-bottom:50px;">
+    <div style="background:#36A2EB; color:white; padding:20px; border-radius:10px; width:150px; text-align:center;">
+        <h3>Total Users</h3>
+        <p style="font-size:24px;">@totalUsers</p>
+    </div>
+    <div style="background:#FF6384; color:white; padding:20px; border-radius:10px; width:150px; text-align:center;">
+        <h3>Employees</h3>
+        <p style="font-size:24px;">@totalEmployees</p>
+    </div>
+    <div style="background:#FFCE56; color:white; padding:20px; border-radius:10px; width:150px; text-align:center;">
+        <h3>Customers</h3>
+        <p style="font-size:24px;">@totalCustomers</p>
+    </div>
+</div>
+
+<!-- Charts -->
+<div style="width: 600px; margin: auto;">
+    <canvas id="pieChart" width="400" height="200"></canvas>
+    <canvas id="barChart" width="400" height="200" style="margin-top:50px;"></canvas>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var labels = @Html.Raw(JsonConvert.SerializeObject(Model.Select(m => m.Role)));
+        var dataCounts = @Html.Raw(JsonConvert.SerializeObject(Model.Select(m => m.Count)));
+
+        // Pie Chart
+        var ctxPie = document.getElementById('pieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataCounts,
+                    backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40']
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        // Bar Chart
+        var ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Users by Role',
+                    data: dataCounts,
+                    backgroundColor: '#36A2EB'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+}

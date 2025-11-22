@@ -1,0 +1,38 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model ACXIOM_ERP_SHAKSHI.Models.User
+
+@{
+    ViewBag.Title = "Settings";
+}
+
+<h2 style="text-align:center; margin-bottom:30px;">Settings</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div style="color:green; text-align:center; margin-bottom:20px;">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div style="width:400px; margin:auto;">
+    <form asp-action="Settings" method="post">
+        <div style="margin-bottom:15px;">
+            <label>Name</label>
+            <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+        </div><a href="c:\users\shubh\source\repos\acxiom_erp_shakshi\acxiom_erp_shakshi\views\dashboard\settings.cshtml">c:\users\shubh\source\repos\acxiom_erp_shakshi\acxiom_erp_shakshi\views\dashboard\settings.cshtml</a>
+        <div style="margin-bottom:15px;">
+            <label>Email</label>
+            <input type="email" name="Email" value="@Model.Email" class="form-control" required />
+        </div>
+        <div style="margin-bottom:15px;">
+            <label>New Password (optional)</label>
+            <input type="password" name="Password" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Update Settings</button>
+    </form>
+</div>
+

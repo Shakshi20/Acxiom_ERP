@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="register-container">
+    <div class="register-card">
+        <h2 class="text-center mb-4">Create Your Account</h2>
+        <form method="post" action="@Url.Action("Register", "User")">
+            <div class="mb-3">
+                <input type="text" name="Name" class="form-control" placeholder="Full Name" required />
+            </div>
+            <div class="mb-3">
+                <input type="email" name="Email" class="form-control" placeholder="Email" required />
+            </div>
+            <div class="mb-3">
+                <input type="password" name="Password" class="form-control" placeholder="Password" required />
+            </div>
+            <div class="mb-3">
+                <select name="Role" class="form-select" required>
+                    <option value="">Select Role</option>
+                    <option value="Employee">Employee</option>
+                    <option value="Customer">Customer</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+        <p class="text-center mt-3">
+            Already have an account? <a href="@Url.Action("Login", "User")">Login here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    body {
+        background: url('/images/erp.png') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .register-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+    }
+
+    .register-card {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 30px;
+        border-radius: 10px;
+        width: 400px;
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+        .register-card input, .register-card select {
+            background: #1f1f1f;
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+            .register-card input::placeholder, .register-card select {
+                color: #aaa;
+            }
+
+        .register-card .btn-success {
+            background-color: #28a745;
+            border: none;
+        }
+
+        .register-card a {
+            color: #17a2b8;
+            text-decoration: none;
+        }
+
+            .register-card a:hover {
+                text-decoration: underline;
+            }
+</style>

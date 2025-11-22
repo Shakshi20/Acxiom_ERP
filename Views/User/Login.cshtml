@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="text-center mb-4">Login to Your Account</h2>
+
+        @* Alert messages *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <form method="post" action="@Url.Action("Login", "User")">
+            <div class="mb-3">
+                <input type="email" name="Email" class="form-control" placeholder="Email" required />
+            </div>
+            <div class="mb-3">
+                <input type="password" name="Password" class="form-control" placeholder="Password" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <p class="text-center mt-3">
+            Don't have an account? <a href="@Url.Action("Register", "User")">Register here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    body {
+        background: url('/images/erp.png') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+    }
+
+    .login-card {
+        background: rgba(0, 0, 0, 0.75);
+        padding: 30px;
+        border-radius: 10px;
+        width: 400px;
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+        .login-card input {
+            background: #1f1f1f;
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+            .login-card input::placeholder {
+                color: #aaa;
+            }
+
+        .login-card .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+
+        .login-card a {
+            color: #17a2b8;
+            text-decoration: none;
+        }
+
+            .login-card a:hover {
+                text-decoration: underline;
+            }
+</style>

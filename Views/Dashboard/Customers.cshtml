@@ -1,0 +1,52 @@
+﻿@model List<ACXIOM_ERP_SHAKSHI.Models.User>
+@{
+    ViewBag.Title = "Customer List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-flex">
+    <!-- Sidebar -->
+    @* <nav class="flex-shrink-0 p-3 bg-dark text-white" style="width: 200px; min-height: 100vh;">
+        <h4 class="text-center">ACXIOM ERP</h4>
+        <ul class="nav nav-pills flex-column mt-4">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="@Url.Action("Employees", "Dashboard")">Employees</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="@Url.Action("Customers", "Dashboard")">Customers</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-white" href="@Url.Action("Logout", "Dashboard")">Logout</a>
+            </li>
+        </ul>
+    </nav> *@
+
+    <!-- Main content -->
+    <div class="flex-grow-1 p-4" style="background-color:#f4f4f4; min-height:100vh;">
+        <h2 class="mb-4">Customer List</h2>
+        <table class="table table-dark table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>@Model[i].Name</td>
+                        <td>@Model[i].Email</td>
+                        <td>@Model[i].Role</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

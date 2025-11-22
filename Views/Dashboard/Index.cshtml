@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="bg-dark text-white vh-100 p-3" style="width: 220px;">
+        <h3 class="text-center mb-4">ACXIOM ERP</h3>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2">
+                <a href="@Url.Action("Employees", "Dashboard")" class="nav-link text-white">Employee List</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="@Url.Action("Customers", "Dashboard")" class="nav-link text-white">Customer</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="@Url.Action("Reports", "Dashboard")" class="nav-link text-white">Report</a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="@Url.Action("Settings", "Dashboard")" class="nav-link text-white">Settings</a>
+            </li>
+            <li class="nav-item mt-3">
+                <a href="@Url.Action("Logout", "Dashboard")" class="nav-link text-white">Logout</a>
+            </li>
+            
+
+        </ul>
+    </div>
+
+    <!-- Main content -->
+    <div class="flex-grow-1 p-4" style="background-color:#f4f4f4; min-height:100vh;">
+        <h2>Welcome to ACXIOM ERP Dashboard</h2>
+        <p>Use the sidebar to navigate through employees, customers, reports, and settings.</p>
+    </div>
+</div>
+
+<style>
+    .nav-link:hover {
+        background-color: #495057;
+        border-radius: 5px;
+    }
+</style>

@@ -1,0 +1,58 @@
+﻿@model List<ACXIOM_ERP_SHAKSHI.Models.User>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewBag.Title = "Employees";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentUserRole = HttpContextAccessor.HttpContext.Session.GetString("UserRole");
+}
+
+<div class="container mt-4">
+    <h2>Employees</h2>
+
+
+
+    @if (currentUserRole == "Employee")
+    {
+        <a href="@Url.Action("Register", "User")" class="btn btn-success mb-3">Add Employee</a>
+    }
+
+    <table class="table table-dark table-striped table-hover">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                @if (currentUserRole == "Employee")
+                {
+                    <th>Actions</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].Name</td>
+                    <td>@Model[i].Email</td>
+                    <td>@Model[i].Role</td>
+
+                    @if (currentUserRole == "Employee")
+                    {
+                        <td>
+                            <a href="@Url.Action("Edit", "Dashboard", new { id = Model[i].Id })" class="btn btn-sm btn-primary">Edit</a>
+
+                            <form method="post" action="@Url.Action("Delete", "Dashboard")" style="display:inline;">
+                                <input type="hidden" name="id" value="@Model[i].Id" />
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this user?')">Delete</button>
+                            </form>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

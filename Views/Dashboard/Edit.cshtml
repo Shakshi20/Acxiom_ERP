@@ -1,0 +1,29 @@
+﻿@model ACXIOM_ERP_SHAKSHI.Models.User
+@{
+    ViewBag.Title = "Edit User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2>Edit User</h2>
+    <form method="post" asp-action="Edit" asp-controller="Dashboard">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Role"></label>
+            <select asp-for="Role" class="form-control">
+                <option value="Employee" selected="@(Model.Role == "Employee" ? "selected" : null)">Employee</option>
+                <option value="Customer" selected="@(Model.Role == "Customer" ? "selected" : null)">Customer</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-action="Employees" asp-controller="Dashboard" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="home-container">
+    <div class="home-card text-center">
+        <h1 class="mb-4">Welcome to ACXIOM ERP</h1>
+        <p>Please login or register to continue</p>
+        <div class="mt-4">
+            <a href="@Url.Action("Register", "User")" class="btn btn-success btn-lg mx-2">Register</a>
+            <a href="@Url.Action("Login", "User")" class="btn btn-primary btn-lg mx-2">Login</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: url('/images/erp.png') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .home-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+    }
+
+    .home-card {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 40px;
+        border-radius: 15px;
+        color: #fff;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    }
+
+        .home-card a.btn {
+            min-width: 120px;
+        }
+</style>
